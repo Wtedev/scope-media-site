@@ -2489,3 +2489,12 @@ html.pm-on,html.pm-on body{overflow:hidden}
 }
 @media (max-width:560px){.ftr__top{grid-template-columns:1fr}}
 .ftr .ftr__logo.ftr__logo--en{filter:brightness(0) invert(1)}
+
+/* التذييل والتوقيع كتلة واحدة متصلة — بلا فاصل بينهما */
+.ftr{position:relative;overflow:hidden}
+.ftr .finale{overflow:visible;padding-bottom:clamp(40px,5vw,70px)}
+.finale__aurora--a,.finale__aurora--b{-webkit-mask-image:none;mask-image:none}
+.finale__aurora--a{bottom:-420px;height:760px;opacity:.85}
+.finale__aurora--b{bottom:-380px;opacity:.8}
+.ftr__top,.ftr__bot{position:relative;z-index:1}
+.ftr__bot{border-top:0}
