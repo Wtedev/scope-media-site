@@ -209,6 +209,10 @@ window.SCOPE_CONTENT = {
         },
         "items": [
           {
+            "ar": "استراتيجيات العلامة التجارية",
+            "en": "Brand strategy"
+          },
+          {
             "ar": "الهويات البصرية والرقمية",
             "en": "Visual & digital identities"
           },
