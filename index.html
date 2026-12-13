@@ -1,0 +1,762 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>سكوب ميديا | للإنتاج المرئي والحلول التسويقية</title>
+<meta name="description" content="سكوب ميديا — شركة متخصصة في الإنتاج المرئي والحلول التسويقية الإبداعية. نصنع محتوى يُترجم الأفكار إلى أثر." />
+<link rel="icon" href="assets/img/brand/scope-media-icon.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="assets/fonts/brand.css" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<!-- ============ PRELOADER ============ -->
+<div class="loader" id="loader">
+  <div class="loader__ribbons" aria-hidden="true">
+    <div class="loader__ribbon loader__ribbon--a"><div class="loader__track"><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span></div></div>
+    <div class="loader__ribbon loader__ribbon--b"><div class="loader__track"><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span></div></div>
+    <div class="loader__ribbon loader__ribbon--a"><div class="loader__track"><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span></div></div>
+    <div class="loader__ribbon loader__ribbon--b"><div class="loader__track"><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span></div></div>
+    <div class="loader__ribbon loader__ribbon--a"><div class="loader__track"><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span></div></div>
+    <div class="loader__ribbon loader__ribbon--b"><div class="loader__track"><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span><span>سكوب ميديا .. نروح أبعد</span></div></div>
+  </div>
+  <div class="loader__inner">
+    <img class="loader__mark" src="assets/img/brand/scope-media-icon-white.svg" alt="" aria-hidden="true" />
+    <div class="loader__meta">
+      <span class="loader__count" id="loaderCount">0</span>
+    </div>
+    <div class="loader__bar" aria-hidden="true"><i id="loaderFill"></i></div>
+  </div>
+</div>
+
+<!-- ============ CURSOR ============ -->
+<div class="cursor" id="cursor"><span class="cursor__label"></span></div>
+
+<!-- ============ GRAIN + GLOW ============ -->
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress"><i id="scrollBar"></i></div>
+
+<!-- ============ HEADER ============ -->
+<header class="hdr" id="hdr">
+  <a class="hdr__logo" href="index.html#top" data-cursor="ابدأ" aria-label="سكوب ميديا: الصفحة الرئيسية">
+    <img class="header-logo-en" src="assets/img/brand/scope-media-logo-en.svg" alt="Scope Media" />
+  </a>
+
+  <nav class="hdr__nav" id="nav">
+    <a href="index.html#services"><span>خدماتنا</span></a>
+    <a href="index.html#work"><span>أعمالنا</span></a>
+    <a href="index.html#clients"><span>عملاؤنا</span></a>
+  </nav>
+
+  <button class="lang-switch" type="button" aria-label="Switch to English">EN</button>
+
+  <a href="index.html#contact" class="btn btn--sm magnetic" data-cursor="تواصل">
+    <span>تواصل معنا</span>
+  </a>
+
+  <button class="burger" id="burger" aria-label="القائمة"><i></i><i></i></button>
+</header>
+
+<div class="menu" id="menu">
+  <nav>
+    <a href="index.html#services"><em>01</em>خدماتنا</a>
+    <a href="index.html#work"><em>02</em>أعمالنا</a>
+    <a href="index.html#clients"><em>03</em>عملاؤنا</a>
+    <a href="index.html#contact"><em>04</em>تواصل معنا</a>
+    <button class="lang-switch lang-switch--menu" type="button" aria-label="Switch to English">EN</button>
+  </nav>
+</div>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__glow" data-parallax="0.12"></div>
+    <div class="hero__grid"></div>
+    <canvas class="hero__fx" id="heroFx"></canvas>
+  </div>
+
+  <div class="hero__inner">
+    <p class="eyebrow reveal"><i></i>للإنتاج المرئي والحلول التسويقية</p>
+
+    <h1 class="hero__title" data-split>نصنع محتوى يُترجم الأفكار إلى أثر</h1>
+
+    <div class="hero__row">
+      <div class="hero__lead-wrap">
+        <p class="hero__lead reveal" data-delay="1">
+          شركة متخصصة في الإنتاج المرئي والحلول التسويقية الإبداعية،
+          وُلدنا من شغفٍ بصناعة محتوى يعكس هويتنا ويحمل صوت أرضنا وقصصها.
+          <b>لنكون شركاء المرحلة في كل خطوة.</b>
+        </p>
+        <div class="hero__cta reveal" data-delay="2">
+          <a href="index.html#work" class="btn magnetic" data-cursor="شاهد"><span>شاهد أعمالنا</span></a>
+          <a href="index.html#contact" class="btn btn--ghost magnetic"><span>تواصل معنا</span></a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="hero__secret" aria-hidden="true"><span><b>نروح</b><b>أبعـد</b></span></div>
+  <div class="hero__lit" aria-hidden="true"></div>
+  <div class="cropframe cropframe--brand" aria-hidden="true"><i>SCOPEMEDIA.SA</i></div>
+  <div class="hero__scroll" aria-hidden="true"><span>مرّر</span><i></i></div>
+</section>
+
+<!-- ============ TICKER ============ -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker__track">
+    <span>الإعلانات المرئية</span><b>◆</b><span>الأفلام الوثائقية</span><b>◆</b>
+    <span>الأفلام السينمائية</span><b>◆</b><span>موشن جرافيك</span><b>◆</b>
+    <span>برامج تلفزيونية</span><b>◆</b><span>حلقات البودكاست</span><b>◆</b>
+    <span>ريلز وسوشال ميديا</span><b>◆</b><span>تغطية الفعاليات</span><b>◆</b>
+    <span>الإعلانات المرئية</span><b>◆</b><span>الأفلام الوثائقية</span><b>◆</b>
+    <span>الأفلام السينمائية</span><b>◆</b><span>موشن جرافيك</span><b>◆</b>
+    <span>برامج تلفزيونية</span><b>◆</b><span>حلقات البودكاست</span><b>◆</b>
+    <span>ريلز وسوشال ميديا</span><b>◆</b><span>تغطية الفعاليات</span><b>◆</b>
+  </div>
+</div>
+
+<!-- ============ الإعلانات / التقديم ============
+     فارغ ومخفي افتراضيًا: يبني render.js بطاقةً لكل إعلان مفعّل في اللوحة
+     من القالب أدناه، فغياب المحتوى لا يترك إعلانًا قديمًا معلّقًا. -->
+<section class="promo" id="promo" aria-label="إعلانات سكوب ميديا" hidden>
+  <div class="wrap promo__list" id="promoList"></div>
+</section>
+<template id="identityTpl">
+  <a class="idwork reveal">
+    <span class="idwork__media">
+      <img src="index.html" alt="" loading="lazy" decoding="async" />
+      <span class="idwork__more" hidden></span>
+    </span>
+    <span class="idwork__foot"><b></b><i></i></span>
+  </a>
+</template>
+
+<!-- ============ عارض الصور ============
+     يفتحه assets/js/gallery.js عند الضغط على عمل هوية، ويقرأ صوره من
+     سمات البطاقة نفسها. -->
+<div class="lbx" id="lightbox" hidden>
+  <div class="lbx__scrim" data-close></div>
+  <button type="button" class="lbx__x" data-close aria-label="إغلاق">إغلاق</button>
+  <button type="button" class="lbx__nav lbx__prev" aria-label="السابق"></button>
+  <button type="button" class="lbx__nav lbx__next" aria-label="التالي"></button>
+  <figure class="lbx__stage" role="dialog" aria-modal="true" aria-labelledby="lbxName">
+    <img id="lbxImg" src="index.html" alt="" />
+    <figcaption class="lbx__cap">
+      <b id="lbxName"></b>
+      <span class="lbx__count" id="lbxCount"></span>
+      <a class="lbx__link" id="lbxLink" target="_blank" rel="noopener" hidden>افتح العمل</a>
+    </figcaption>
+  </figure>
+</div>
+<template id="promoTpl">
+  <article class="promo__card reveal">
+    <div class="promo__media" hidden>
+      <img src="index.html" alt="" loading="lazy" decoding="async" />
+    </div>
+    <div class="promo__body">
+      <p class="promo__tag"><i aria-hidden="true"></i><span></span></p>
+      <h2 class="promo__title"></h2>
+      <p class="promo__text"></p>
+      <p class="promo__when" hidden><i aria-hidden="true"></i><span></span></p>
+      <ul class="promo__facts" hidden></ul>
+      <div class="promo__price" hidden>
+        <b class="promo__now"></b>
+        <s class="promo__was" hidden></s>
+        <span class="promo__off" hidden></span>
+        <small class="promo__pnote" hidden></small>
+      </div>
+      <div class="promo__actions">
+        <a class="btn btn--lg magnetic promo__btn" href="index.html#contact" data-cursor="قدّم">
+          <span></span>
+          <i class="btn__arrow" aria-hidden="true"></i>
+        </a>
+        <p class="promo__note" hidden></p>
+      </div>
+    </div>
+  </article>
+</template>
+
+<!-- ============ IMPACT NUMBERS ============ -->
+<section class="impact-stats" aria-label="أرقام سكوب ميديا">
+  <div class="impact-stats__inner wrap reveal">
+    <div class="stat"><b>100+</b><span>المشاريع المنتجة</span></div>
+    <div class="stat"><b data-count="30">0</b><span>حلقة منتجة — موسم كامل</span></div>
+    <div class="stat"><b data-count="16" data-suffix="+">0</b><span>جهة وطنية شريكة</span></div>
+  </div>
+</section>
+
+<!-- ============ VISION / MISSION ============ -->
+<section class="sec vm">
+  <div class="wrap">
+    <!-- الرؤية والرسالة: لوحان متقابلان — الضوء والظل -->
+    <div class="vm__grid">
+      <article class="slate slate--lit reveal">
+        <header class="slate__bar">
+          <span>SCOPE MEDIA</span><i></i><span>VISION</span>
+        </header>
+        <span class="slate__k">الرؤية</span>
+        <p class="slate__text">الوجهة الأولى في صناعة المحتوى المرئي والتسويقي.</p>
+        <span class="slate__ghost" aria-hidden="true">01</span>
+        <span class="slate__crop" aria-hidden="true"></span>
+      </article>
+
+      <article class="slate slate--dark reveal" data-delay="1">
+        <header class="slate__bar">
+          <span>SCOPE MEDIA</span><i></i><span>MISSION</span>
+        </header>
+        <span class="slate__k">الرسالة</span>
+        <p class="slate__text">بناء حملات واستراتيجيات تسويقية قائمة على الإبداع والابتكار تمنح عملاءنا قيمة حقيقية وميزة تنافسية مستدامة.</p>
+        <span class="slate__ghost" aria-hidden="true">02</span>
+        <span class="slate__crop" aria-hidden="true"></span>
+      </article>
+    </div>
+
+    <!-- القيم: شريط فيلم من خمس لقطات -->
+    <div class="values">
+      <div class="values__head">
+        <p class="tag reveal"><i></i>قيمنا</p>
+        <span class="values__hint reveal" aria-hidden="true">خمس لقطات تصنع أسلوبنا</span>
+      </div>
+
+      <div class="reel reveal">
+        <article class="reel__frame">
+          <span class="reel__n">01</span>
+          <b>الإبداع</b>
+          <p>لا نكتفي بالأفكار المألوفة، بل نبحث عن الزاوية التي تمنح كل قصة حضورًا مختلفًا.</p>
+        </article>
+        <article class="reel__frame">
+          <span class="reel__n">02</span>
+          <b>الجودة</b>
+          <p>نوازن بين الإبداع والإتقان، لنقدّم جودةً تُرى وتُسمع.</p>
+        </article>
+        <article class="reel__frame">
+          <span class="reel__n">03</span>
+          <b>الابتكار</b>
+          <p>نكتشف زوايا جديدة، لنقدّم محتوى يصنع الفارق.</p>
+        </article>
+        <article class="reel__frame">
+          <span class="reel__n">04</span>
+          <b>التميز</b>
+          <p>نرفع سقف الجودة في كل عمل، لنترك أثرًا لا يُنسى.</p>
+        </article>
+        <article class="reel__frame">
+          <span class="reel__n">05</span>
+          <b>الاحترافية</b>
+          <p>نحوّل الخبرة إلى نتائج، والإتقان إلى قيمة.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="sec services" id="services">
+  <div class="wrap">
+    <div class="sec__head sec__head--split">
+      <div>
+        <p class="tag reveal"><i></i>خدماتنا</p>
+        <h2 class="h2" data-split>خدمات صُممت لتواكب رحلة علامتكم</h2>
+        <span class="h2__en reveal">Core Business Areas</span>
+      </div>
+      <div class="sec__side">
+        <p class="sec__note reveal">من صناعة المحتوى إلى تحقيق النتائج.</p>
+      </div>
+    </div>
+
+    <div class="svc">
+      <article class="svc__card reveal">
+        <header>
+          <span class="svc__num">01</span>
+          <h3>الإنتاج المرئي</h3>
+        </header>
+        <p>نحوّل الأفكار إلى صورة ومعنى، انطلاقًا من توليد الفكرة وكتابة المحتوى وتنفيذه، انتهاءً بتقديمه كمنتجٍ مرئي متكامل — من خلال أمهر الخبرات وأحدث التقنيات.</p>
+        <ul class="svc__list">
+          <li><span>الإعلانات المرئية</span></li>
+          <li><span>الأفلام القصيرة</span></li>
+          <li><span>الأفلام السينمائية</span></li>
+          <li><span>الأفلام الوثائقية</span></li>
+          <li><span>برامج تلفزيونية</span></li>
+          <li><span>حلقات البودكاست</span></li>
+          <li><span>موشن جرافيك</span></li>
+          <li><span>محتوى التواصل الاجتماعي السريع (ريلز)</span></li>
+          <li><span>تغطية الفعاليات والمؤتمرات</span></li>
+        </ul>
+        <div class="svc__glow"></div>
+      </article>
+
+      <article class="svc__card svc__card--orange reveal" data-delay="1">
+        <header>
+          <span class="svc__num">02</span>
+          <h3>الحلول التسويقية</h3>
+        </header>
+        <p>نقود حضور العلامات التجارية عبر حلول تسويقية متكاملة تحقق نموًا مستدامًا وأثرًا ملموسًا.</p>
+        <ul class="svc__list">
+          <li><span>إنتاج الهويات البصرية والرقمية</span></li>
+          <li><span>إعداد الاستراتيجيات التسويقية</span></li>
+          <li><span>إدارة منصات التواصل الاجتماعي</span></li>
+          <li><span>كتابة المحتوى التسويقي</span></li>
+          <li><span>التصاميم الجرافيكية</span></li>
+          <li><span>إدارة الحملات الإعلانية</span></li>
+          <li><span>تحليل الأداء وقياس النتائج</span></li>
+        </ul>
+        <div class="svc__glow"></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BRAND SIGNATURE ============ -->
+<section class="brand-moment" aria-label="سكوب ميديا: نروح أبعد">
+  <div class="brand-moment__beam" aria-hidden="true"></div>
+  <div class="brand-moment__inner wrap">
+    <div class="brand-moment__steps" aria-label="في الفكرة، في الصورة، في الأثر">
+      <span class="reveal">في الفكرة</span>
+      <i class="reveal" data-delay="1" aria-hidden="true"></i>
+      <span class="reveal" data-delay="1">في الصورة</span>
+      <i class="reveal" data-delay="2" aria-hidden="true"></i>
+      <span class="reveal" data-delay="2">في الأثر</span>
+    </div>
+    <h2 class="brand-moment__title" data-split>نروح أبعد</h2>
+    <p class="brand-moment__sign reveal" data-delay="3">SCOPE MEDIA · GO FURTHER</p>
+  </div>
+  <span class="brand-moment__orbit" aria-hidden="true"></span>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="sec work" id="work">
+  <div class="wrap">
+    <div class="sec__head sec__head--split">
+      <div>
+        <p class="tag reveal"><i></i>أبرز أعمالنا</p>
+        <h2 class="h2" data-split>قصص أنتجناها وتحوّلت إلى أثر</h2>
+        <span class="h2__en reveal">Portfolio Showcase</span>
+      </div>
+      <div class="sec__side">
+        <a href="index.html#contact" class="link-arrow reveal">اطلب عرض الأعمال الكامل<i></i></a>
+      </div>
+    </div>
+
+    <article class="feature reveal" data-cursor="تشغيل">
+      <a class="feature__media gel" href="https://shahid.mbc.net/ar/shows/%D8%A8%D9%86%D8%AA%D9%8A%20%D8%A7%D9%84%D8%B3%D9%86%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-1/season-49923035469267-49923035401136" target="_blank" rel="noopener" data-hue="f" aria-label="مشاهدة بنتي السنعة على شاهد">
+        <img class="feature__preview" src="assets/img/works/benti-alsanaa-preview-v2.webp" alt="هوية برنامج بنتي السنعة داخل مطبخ تراثي" loading="lazy" decoding="async" />
+        <span class="play"><i></i></span>
+        <span class="tc">00:00:12:04</span>
+      </a>
+      <div class="feature__body">
+        <p class="feature__kind">برنامج ترفيهي توثيقي</p>
+        <h3>بنتي السنعة</h3>
+        <p class="feature__desc">
+          برنامج عن فنون الطهي، يسلّط الضوء على غنى التراث السعودي للطعام الشعبي
+          بأسلوب بصري دافئ وقصص إنسانية.
+        </p>
+        <div class="feature__links" aria-label="روابط مشاهدة بنتي السنعة">
+          <a class="feature__watch feature__watch--primary" href="https://shahid.mbc.net/ar/shows/%D8%A8%D9%86%D8%AA%D9%8A%20%D8%A7%D9%84%D8%B3%D9%86%D8%B9%D8%A9-%D8%A7%D9%84%D9%85%D9%88%D8%B3%D9%85-1/season-49923035469267-49923035401136" target="_blank" rel="noopener"><i></i><span>شاهد على شاهد</span></a>
+          <a class="feature__watch" href="https://www.youtube.com/watch?v=nW1xA3eZ1sw&amp;list=PLRdwfNpZB8AWgWFMKCK7V_eL_LZEkrjN0" target="_blank" rel="noopener"><i></i><span>شاهد على يوتيوب</span></a>
+        </div>
+        <ul class="feature__meta">
+          <li><b>30</b><span>حلقة منتجة</span></li>
+          <li><b>موسم</b><span>كامل</span></li>
+          <li><b>شاهد</b><span>وقناة SBC</span></li>
+        </ul>
+      </div>
+    </article>
+
+    <div class="grid-work">
+      <a class="wcard reveal" href="https://drive.google.com/file/d/1a33eMNIswDkkwA07o6kNQTwvN-fcrfCE/view" data-drive-id="1a33eMNIswDkkwA07o6kNQTwvN-fcrfCE" data-cursor="تشغيل" aria-label="مشاهدة فيلم فريق يصنع بطل">
+        <div class="wcard__media" data-hue="0"><img src="assets/img/works/image5.webp" alt="لقطة من فيلم فريق يصنع بطل" loading="lazy" decoding="async" /><span class="play play--sm"><i></i></span></div>
+        <div class="wcard__foot"><b>فريق يصنع بطل</b><span>فيلم — قصة ملهمة عن صناعة الأبطال</span></div>
+      </a>
+      <a class="wcard reveal" href="https://drive.google.com/file/d/1-k_T8jc-epyXkcec2e-IGwD-rQl3hF2f/view" data-drive-id="1-k_T8jc-epyXkcec2e-IGwD-rQl3hF2f" data-delay="1" data-cursor="تشغيل" aria-label="مشاهدة فيلم الرعاية النهارية">
+        <div class="wcard__media" data-hue="1"><img src="assets/img/works/image7.webp" alt="لقطة من فيلم الرعاية النهارية" loading="lazy" decoding="async" /><span class="play play--sm"><i></i></span></div>
+        <div class="wcard__foot"><b>الرعاية النهارية</b><span>فيلم قصير — قصة عن تحديات القطاع</span></div>
+      </a>
+      <a class="wcard reveal" href="https://drive.google.com/file/d/1mK-Qv7yYmVV_NDCBac2-CM678S1CNmCr/view" data-drive-id="1mK-Qv7yYmVV_NDCBac2-CM678S1CNmCr" data-delay="2" data-cursor="تشغيل" aria-label="مشاهدة فيلم إرواء التعريفي">
+        <div class="wcard__media" data-hue="2"><img src="assets/img/works/image9.webp" alt="لقطة من فيلم إرواء التعريفي" loading="lazy" decoding="async" /><span class="play play--sm"><i></i></span></div>
+        <div class="wcard__foot"><b>جمعية إرواء</b><span>موشن جرافيك — فيلم تعريفي</span></div>
+      </a>
+      <a class="wcard reveal" href="https://drive.google.com/file/d/1j8AjS2BoBAq0qMrqY4y_jyL4tCPF_NRy/view" data-drive-id="1j8AjS2BoBAq0qMrqY4y_jyL4tCPF_NRy" data-cursor="تشغيل" aria-label="مشاهدة فيلم خطوة">
+        <div class="wcard__media" data-hue="3"><img src="assets/img/works/image6.webp" alt="لقطة من فيلم خطوة ليوم التأسيس" loading="lazy" decoding="async" /><span class="play play--sm"><i></i></span></div>
+        <div class="wcard__foot"><b>خطوة</b><span>فيلم يوم التأسيس — مركز أكتف موفمنت</span></div>
+      </a>
+      <a class="wcard reveal" href="https://drive.google.com/file/d/1AbrF5pUviKv3sSOD9VjYK8OgMc97ByWl/view" data-drive-id="1AbrF5pUviKv3sSOD9VjYK8OgMc97ByWl" data-delay="1" data-cursor="تشغيل" aria-label="مشاهدة إعلان تسويق لفرصة">
+        <div class="wcard__media" data-hue="4"><img src="assets/img/works/image8.webp" alt="لقطة من إعلان الميناء الجاف بالقصيم" loading="lazy" decoding="async" /><span class="play play--sm"><i></i></span></div>
+        <div class="wcard__foot"><b>تسويق لفرصة</b><span>إعلان — الميناء الجاف بالقصيم</span></div>
+      </a>
+      <a class="wcard reveal" href="https://drive.google.com/file/d/1pUOiIkVKBMEJlX2jM6lP7TGyfGFCeIrB/view" data-drive-id="1pUOiIkVKBMEJlX2jM6lP7TGyfGFCeIrB" data-delay="2" data-cursor="تشغيل" aria-label="مشاهدة إعلان صح بدنك">
+        <div class="wcard__media" data-hue="5"><img src="assets/img/works/image10.webp" alt="لقطة من إعلان صح بدنك" loading="lazy" decoding="async" /><span class="play play--sm"><i></i></span></div>
+        <div class="wcard__foot"><b>صح بدنك</b><span>إعلان — حملة صحية</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CAMPAIGNS & IDENTITIES ============ -->
+<section class="sec brand-work" aria-labelledby="brandWorkTitle">
+  <div class="wrap">
+    <div class="brand-work__head">
+      <div>
+        <p class="tag reveal"><i></i>الحملات والهويات</p>
+        <h2 class="h2" id="brandWorkTitle" data-split>حضور يُرى قبل أن يُشرح</h2>
+      </div>
+      <p class="brand-work__intro reveal">نحوّل الفكرة إلى منظومة بصرية متكاملة، تحضر بذات القوة في الحملة والهوية وكل نقطة اتصال.</p>
+    </div>
+
+    <div class="success-stories" aria-label="قصص نجاح الحملات التسويقية">
+      <div class="success-stories__bar">
+        <div class="success-stories__label reveal"><span>03</span><p>قصص نجاح موثقة بالأرقام</p></div>
+        <div class="campaign-slider__nav reveal" aria-label="التنقل بين حملات التسويق">
+          <button class="campaign-slider__btn" type="button" data-campaign-prev aria-label="الحملة السابقة"><span aria-hidden="true">→</span></button>
+          <button class="campaign-slider__btn" type="button" data-campaign-next aria-label="الحملة التالية"><span aria-hidden="true">←</span></button>
+        </div>
+      </div>
+
+      <div class="success-stories__track" id="campaignSlider">
+
+      <article class="success-story reveal">
+        <figure class="success-story__media">
+          <img class="success-story__image" src="assets/img/campaigns/image3.jpg" alt="نماذج محتوى حملة القسم النسائي للعلاج الطبيعي" loading="lazy" />
+          <img class="success-story__shot" src="assets/img/campaigns/image2.jpg" alt="مقطع من محتوى الحملة الرقمية" loading="lazy" />
+          <span class="success-story__badge"><b>+20%</b><i>نمو المبيعات</i></span>
+        </figure>
+        <div class="success-story__copy">
+          <header class="success-story__meta"><span>01</span><p>أكتف موفمنت · القسم النسائي</p></header>
+          <h3>خصوصية تبني الثقة.<br />وثقة تحرّك المبيعات.</h3>
+          <p>بمحتوى يخاطب المرأة ويدعم خصوصيتها، وحملات ممولة وتعاون مع مؤثرات، تحوّل حضور القسم النسائي إلى اهتمام وحجز ونمو ملموس.</p>
+          <aside><b>لماذا نجحت؟</b><span>فهم دقيق للجمهور، ورسالة تبني الثقة قبل أن تطلب الحجز.</span></aside>
+          <ul class="success-story__stats"><li><b>+1M</b><span>تيك توك</span></li><li><b>259K</b><span>سناب</span></li><li><b>24,741</b><span>إنستقرام</span></li></ul>
+        </div>
+      </article>
+
+      <article class="success-story reveal" data-delay="1">
+        <figure class="success-story__media">
+          <img class="success-story__image" src="assets/img/campaigns/image6.jpg" alt="نماذج المحتوى البصري لحملة تنشيط الحجوزات" loading="lazy" />
+          <img class="success-story__shot" src="assets/img/campaigns/image5.jpg" alt="مقطع من حملة تنشيط الحجوزات" loading="lazy" />
+          <span class="success-story__badge"><b>100%</b><i>إغلاق جدول الفترة</i></span>
+        </figure>
+        <div class="success-story__copy">
+          <header class="success-story__meta"><span>02</span><p>أكتف موفمنت · تنشيط الحجوزات</p></header>
+          <h3>أسبوعان أعادا<br />ترتيب الطلب.</h3>
+          <p>حملة مركزة سوّقت التخصصات بمواد مرئية وعرض حتى 30%، لتوزيع الحجوزات على الأطباء ورفع إشغال الجداول.</p>
+          <aside><b>لماذا نجحت؟</b><span>عرض واضح، مدة محددة، ومحتوى يربط كل تخصص بحاجة حقيقية.</span></aside>
+          <ul class="success-story__stats"><li><b>368.7K</b><span>تيك توك</span></li><li><b>56,283</b><span>عبر الروابط</span></li><li><b>+2%</b><span>الاستفسارات</span></li></ul>
+        </div>
+      </article>
+
+      <article class="success-story reveal" data-delay="2">
+        <figure class="success-story__media success-story__media--qudurati">
+          <img class="success-story__image" src="assets/img/campaigns/image10.jpg" alt="المنظومة البصرية لحملة قدراتي الخبرة تفرق" loading="lazy" />
+          <img class="success-story__shot" src="assets/img/campaigns/image7.jpg" alt="تطبيق حملة قدراتي على لوحة خارجية" loading="lazy" />
+          <span class="success-story__badge"><b>×3</b><i>أضعاف العام الماضي</i></span>
+        </figure>
+        <div class="success-story__copy">
+          <header class="success-story__meta"><span>03</span><p>قدراتي · حملة القبول والتسجيل</p></header>
+          <h3>من نصف مليون<br />إلى أكثر من مليون ونصف.</h3>
+          <p>أعدنا بناء حملة القبول برسالة وتنفيذ وتوزيع أقوى، فتجاوزت نتيجة العام السابق بثلاثة أضعاف والحملة ما زالت مستمرة.</p>
+          <aside><b>لماذا نجحت؟</b><span>تعلمنا من الأداء السابق، ثم رفعنا قوة الفكرة وسرعة التوزيع.</span></aside>
+          <ul class="success-story__stats"><li><b>1.5M+</b><span>هذا العام</span></li><li><b>623K</b><span>الأسبوع الأول</span></li><li><b>505K</b><span>العام الماضي</span></li></ul>
+        </div>
+      </article>
+      </div>
+    </div>
+
+    <div class="identity-section__head reveal">
+      <p>الهويات البصرية</p><h3>هوية تُعرف، حتى قبل أن تُقرأ.</h3>
+    </div>
+
+    <!-- شارات الخدمة — تظهر هنا حين يتحوّل القسم إلى معرض أعمال -->
+    <ul class="identity-tags" id="identityTags" hidden></ul>
+
+    <!-- معرض الهويات المنفَّذة: يبنيه render.js من اللوحة، وحين يمتلئ
+         تُحذف البطاقة التوضيحية أدناه لأنها صارت بلا داعٍ. -->
+    <div class="idworks" id="identityGrid" hidden></div>
+
+    <div class="brand-cases brand-cases--identity">
+
+      <article class="brand-case brand-case--identity reveal" data-delay="1">
+        <div class="brand-case__visual identity-board" aria-hidden="true">
+          <img src="assets/img/brand/scope-media-icon-white.svg" alt="" />
+          <div class="identity-board__type"><b>SCOPE</b><span>MEDIA</span></div>
+          <div class="identity-board__swatches"><i></i><i></i><i></i><i></i></div>
+          <span class="identity-board__grid"></span>
+        </div>
+        <div class="brand-case__copy">
+          <span class="brand-case__num">IDENTITY</span>
+          <p>الهويات البصرية</p>
+          <h3>هوية تُعرف.<br />حتى قبل أن تُقرأ.</h3>
+          <ul><li>الاستراتيجية</li><li>النظام البصري</li><li>تطبيقات الهوية</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CLIENTS ============ -->
+<section class="sec clients" id="clients">
+  <div class="wrap sec__head">
+    <div class="sec__head-main">
+      <p class="tag reveal"><i></i>عملاؤنا</p>
+      <h2 class="h2 clients__title reveal"><span>جهات</span><span>وثقت بنا</span></h2>
+      <span class="h2__en reveal">Trusted By</span>
+    </div>
+  </div>
+
+  <!-- معرض ثابت وواضح؛ لتغيير شعار استبدل صورته داخل assets/img/partners بالاسم نفسه -->
+  <div class="partner-gallery wrap" aria-label="شعارات الجهات التي وثقت بسكوب ميديا">
+    <div class="partner-gallery__grid">
+        <figure class="partner-logo partner-logo--priority"><span class="tv-screen"><img src="assets/img/partners/partner-02.png" alt="شعار هيئة الإذاعة والتلفزيون SBA" loading="lazy" /></span></figure>
+        <figure class="partner-logo partner-logo--priority"><span class="tv-screen"><img src="assets/img/partners/partner-04.png" alt="شعار أمانة منطقة القصيم" loading="lazy" /></span></figure>
+        <figure class="partner-logo partner-logo--priority"><span class="tv-screen"><img src="assets/img/partners/partner-12.svg" alt="شعار وزارة الدفاع" loading="lazy" /></span></figure>
+        <figure class="partner-logo partner-logo--priority"><span class="tv-screen"><img src="assets/img/partners/partner-hr-clear.png" alt="شعار وزارة الموارد البشرية والتنمية الاجتماعية" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-01.png" alt="شعار جمعية إرواء" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-13.png" alt="شعار جمعية تحفيظ القرآن ببريدة" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-05.png" alt="شعار مراحل" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-07.png" alt="شعار ACTIV" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-10.png" alt="شعار جهة شريكة" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-06.png" alt="شعار مزيج" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-08.png" alt="شعار نصوح" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-03.png" alt="شعار SBC" loading="lazy" /></span></figure>
+        <figure class="partner-logo"><span class="tv-screen"><img src="assets/img/partners/partner-14.png" alt="شعار رفاه العقارية" loading="lazy" /></span></figure>
+        <div class="partner-gallery__more" aria-label="وأكثر"><span data-ar="وأكثر" data-en="And more">وأكثر</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ آراء العملاء ============
+     يُملأ من /api/testimonials عبر assets/js/reviews.js — بلا آراء منشورة
+     أو بلا خدمة (الوضع المحلي) يُحذف القسم كلّه فلا يبقى عنوان بلا محتوى. -->
+<section class="sec reviews" id="reviews" hidden>
+  <div class="wrap sec__head">
+    <div class="sec__head-main">
+      <p class="tag reveal"><i></i>آراء عملائنا</p>
+      <h2 class="h2 reveal">ثقة تُروى بكلماتهم</h2>
+      <span class="h2__en reveal">Testimonials</span>
+    </div>
+    <p class="sec__note reveal reviews__intro"></p>
+  </div>
+  <div class="wrap"><div class="reviews__grid reveal" id="reviewsGrid"></div></div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta" id="contact">
+  <div class="cta__glow" data-parallax="0.08"></div>
+  <div class="wrap">
+    <div class="wall reveal" id="wall">
+      <div class="wall__inner" id="wallInner">
+
+        <!-- الوجه الأمامي -->
+        <section class="wall__face wall__front" id="wallFront">
+          <span class="wall__mark">SCOPEMEDIA.SA</span>
+          <p class="tag tag--dark"><i></i>لنبدأ</p>
+          <h2 class="cta__title" data-split>كل حكاية تحمل هوية أصحابها، وكل علامة تستحق أن تظهر بصورة تشبهها</h2>
+          <p class="cta__lead">في سكوب ميديا، نصنع محتوى يعبّر عنك، يلامس جمهورك، ويحوّل قصتك إلى تجربة تُروى.</p>
+          <div class="cta__actions">
+            <button type="button" class="btn btn--dark btn--lg btn--pulse magnetic" id="flipOpen" data-cursor="اكتب لنا">
+              <span>تواصل معنا</span>
+              <i class="btn__arrow" aria-hidden="true"></i>
+              <i class="btn__shine" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="cta__direct" data-needs-phone>
+            أو اتصل مباشرة
+            <a href="index.html#" data-tel data-cursor="اتصل"><bdi data-phone></bdi></a>
+            <span class="cta__sep" aria-hidden="true">·</span>
+            <a href="index.html#" data-wa target="_blank" rel="noopener" data-cursor="واتساب">واتساب</a>
+          </p>
+          <span class="wall__floor" aria-hidden="true"></span>
+        </section>
+
+        <!-- الوجه الخلفي: نموذج التواصل -->
+        <section class="wall__face wall__back" id="wallBack" aria-hidden="true">
+          <header class="form__head">
+            <div>
+              <p class="tag tag--dark"><i></i>نموذج التواصل</p>
+              <h3 class="form__title">احكِ لنا عن مشروعك</h3>
+            </div>
+            <button type="button" class="form__close" id="flipClose" aria-label="رجوع">رجوع</button>
+          </header>
+
+          <form class="form" id="contactForm" novalidate>
+            <div class="field">
+              <label for="f-name">الاسم <b>*</b></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="اسمك أو اسم الجهة" />
+              <small class="field__err"></small>
+            </div>
+
+            <div class="field">
+              <label for="f-phone">رقم الجوال <b>*</b></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" dir="ltr"
+                     autocomplete="tel" required placeholder="05XXXXXXXX" />
+              <small class="field__err"></small>
+            </div>
+
+            <div class="field">
+              <label for="f-email">البريد الإلكتروني</label>
+              <input id="f-email" name="email" type="email" dir="ltr" autocomplete="email" placeholder="name@company.com" />
+              <small class="field__err"></small>
+            </div>
+
+            <div class="field field--service">
+              <label id="f-service-label">الخدمة المطلوبة</label>
+              <div class="multi-select" data-multi>
+                <button class="multi-select__toggle" type="button" aria-expanded="false" aria-labelledby="f-service-label multiSelectLabel"><span id="multiSelectLabel">اختر خدمة أو أكثر</span><i aria-hidden="true"></i></button>
+                <div class="multi-select__menu">
+                  <label><input type="checkbox" name="service" value="الإنتاج المرئي" /><span>الإنتاج المرئي</span></label>
+                  <label><input type="checkbox" name="service" value="الحلول التسويقية" /><span>الحلول التسويقية</span></label>
+                  <label><input type="checkbox" name="service" value="مشروع إعلامي" /><span>مشروع إعلامي</span></label>
+                  <label><input type="checkbox" name="service" value="غير محدد" data-unspecified /><span>غير محدد</span></label>
+                </div>
+              </div>
+            </div>
+
+            <div class="field field--full">
+              <label for="f-msg">تفاصيل المشروع</label>
+              <textarea id="f-msg" name="message" rows="3" placeholder="الفكرة، النطاق، الجدول الزمني…"></textarea>
+            </div>
+
+            <!-- فخ العناكب: مخفي عن الزائر، تملؤه البرامج الآلية فيُرفض الطلب بصمت -->
+            <div class="field field--trap" aria-hidden="true">
+              <label for="f-company">الشركة</label>
+              <input id="f-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <div class="form__actions">
+              <button type="submit" class="btn btn--dark magnetic" data-cursor="أرسل"><span>إرسال الطلب</span></button>
+              <span class="form__note">نرد خلال يوم عمل واحد.</span>
+            </div>
+          </form>
+
+          <div class="form__done" id="formDone" role="status" aria-live="polite">
+            <span class="form__done-mark" aria-hidden="true"></span>
+            <b id="doneTitle">وصلنا طلبك</b>
+            <p id="doneText">شكرًا لك — سنتواصل معك على الرقم الذي تركته خلال يوم عمل واحد.</p>
+            <a class="btn btn--dark" id="doneWa" target="_blank" rel="noopener" hidden><span>تابع على واتساب</span></a>
+            <button type="button" class="btn btn--outline-dark" id="formAgain"><span>إرسال طلب آخر</span></button>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="ftr">
+  <div class="wrap ftr__top">
+    <div class="ftr__brand">
+      <img class="ftr__logo" src="assets/img/brand/scope-media-arabic-stacked-white.svg" alt="سكوب ميديا" />
+      <p>للإنتاج المرئي والحلول التسويقية</p>
+    </div>
+
+    <div class="ftr__col">
+      <h4>العنوان</h4>
+      <p>52381 — شارع تركي عبدالله العطيشان<br />حي المنتزه، بريدة | القصيم<br />المملكة العربية السعودية</p>
+    </div>
+
+    <div class="ftr__col">
+      <h4>أوقات العمل</h4>
+      <p>الأحد — الخميس<br />8:00 صباحًا — 4:00 مساءً</p>
+    </div>
+
+    <div class="ftr__col">
+      <h4>تواصل</h4>
+      <p>
+        <a href="index.html#" data-tel data-needs-phone class="ftr__phone"><bdi data-phone></bdi></a>
+        <a href="mailto:info@scopemedia.sa"><bdi>info@scopemedia.sa</bdi></a><br />
+        <a href="https://instagram.com/scopemedia.sa" target="_blank" rel="noopener"><bdi>@scopemedia.sa</bdi></a>
+      </p>
+    </div>
+
+    <div class="ftr__col ftr__social-col">
+      <h4>تابعنا</h4>
+      <div class="ftr__social" aria-label="وسائل التواصل الاجتماعي">
+        <span class="ftr__social-item ftr__social-item--x" aria-label="إكس" title="إكس"><img src="assets/img/social/x.svg" alt="" aria-hidden="true" /></span>
+        <span class="ftr__social-item ftr__social-item--linkedin" aria-label="لينكدإن" title="لينكدإن"><img src="assets/img/social/linkedin.svg" alt="" aria-hidden="true" /></span>
+        <span class="ftr__social-item ftr__social-item--tiktok" aria-label="تيك توك" title="تيك توك"><img src="assets/img/social/tiktok.svg" alt="" aria-hidden="true" /></span>
+        <a class="ftr__social-item ftr__social-item--instagram" href="https://instagram.com/scopemedia.sa" target="_blank" rel="noopener" aria-label="إنستقرام" title="إنستقرام"><img src="assets/img/social/instagram.svg" alt="" aria-hidden="true" /></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap ftr__bot">
+    <span id="ftrCopy">© سكوب ميديا. جميع الحقوق محفوظة.</span>
+    <!-- جهة التطوير في أقصى اليسار — يُحرَّر من اللوحة بصلاحية المسؤول وحده -->
+    <a class="ftr__by" id="ftrBy" href="index.html#" target="_blank" rel="noopener">
+      <span id="ftrByLabel">تم تطويره بواسطة</span>
+      <img id="ftrByLogo" src="assets/img/brand/phases-logo.png" alt="مراحل — Phases" />
+    </a>
+  </div>
+</footer>
+
+<!-- مشغّل فيديوهات Google Drive داخل الموقع -->
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-label="مشغّل أعمال سكوب ميديا" aria-hidden="true">
+  <button class="video-modal__backdrop" type="button" data-video-close aria-label="إغلاق الفيديو"></button>
+  <div class="video-modal__panel" role="document">
+    <div class="video-modal__top">
+      <strong id="videoModalTitle">عرض العمل</strong>
+      <button class="video-modal__close" type="button" data-video-close aria-label="إغلاق الفيديو">×</button>
+    </div>
+    <div class="video-modal__frame">
+      <iframe id="drivePlayer" title="فيديو من أعمال سكوب ميديا" src="about:blank" allow="autoplay; fullscreen" allowfullscreen loading="eager"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- زر التواصل السريع — يظهر بعد تجاوز الهيرو -->
+<!-- ============ نافذة التقديم ============
+     نموذج الإعلان يُبنى داخلها من حقوله المحفوظة في اللوحة. تبقى فارغة
+     حتى يُضغط زر إعلان، ويتولّاها assets/js/apply.js. -->
+<div class="modal" id="applyModal" hidden>
+  <div class="modal__scrim" data-close></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="applyTitle">
+    <button type="button" class="modal__x" id="applyClose" aria-label="إغلاق">إغلاق</button>
+    <header class="modal__head">
+      <p class="tag tag--dark"><i></i>نموذج التقديم</p>
+      <h3 class="modal__title" id="applyTitle"></h3>
+      <p class="modal__sub" id="applySub" hidden></p>
+    </header>
+
+    <form class="form" id="applyForm" novalidate>
+      <!-- فخ العناكب: مخفي عن الزائر، تملؤه البرامج الآلية فيُرفض الطلب بصمت -->
+      <div class="field field--trap" aria-hidden="true">
+        <label for="a-company">الشركة</label>
+        <input id="a-company" name="company" type="text" tabindex="-1" autocomplete="off" />
+      </div>
+      <div class="form__actions">
+        <button type="submit" class="btn btn--dark magnetic" data-cursor="أرسل"><span>إرسال الطلب</span></button>
+      </div>
+    </form>
+
+    <div class="form__done" id="applyDone" role="status" aria-live="polite">
+      <span class="form__done-mark" aria-hidden="true"></span>
+      <b id="applyDoneTitle">وصلنا طلب تقديمك</b>
+      <p id="applyDoneText">شكرًا لك — سنتواصل معك على الرقم الذي تركته خلال يوم عمل واحد.</p>
+      <a class="btn btn--dark" id="applyDoneWa" target="_blank" rel="noopener" hidden><span>تابع على واتساب</span></a>
+      <button type="button" class="btn btn--outline-dark" id="applyDoneClose"><span>إغلاق</span></button>
+    </div>
+  </div>
+</div>
+
+<a class="quick" id="quick" href="index.html#" data-wa data-needs-phone target="_blank" rel="noopener" data-cursor="واتساب">
+  <span class="quick__dot" aria-hidden="true"></span>
+  <span class="quick__txt">تواصل سريع</span>
+</a>
+
+<script src="content/site.js"></script>
+<script src="assets/js/render.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/hero-fx.js"></script>
+<script src="assets/vendor/matter.min.js"></script>
+<script src="assets/js/services-physics.js"></script>
+<script src="assets/js/contact.js"></script>
+<script src="assets/js/apply.js"></script>
+<script src="assets/js/gallery.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/reviews.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+/* ============================================================
+   خطوط الهوية الرسمية — ملفات العميل المرخّصة
+   Zain (العناوين العربية) · KO Sans (الفقرات العربية) · Alexandria (اللاتيني والأرقام)
+   محوّلة إلى woff2 من الملفات الأصلية في مجلد Fonts.
+   ============================================================ */
+
+/* ---------- Zain — عناوين عربية ----------
+   ملاحظة تقنية: ملفات «mob 100 / mob 800» ليست أوزانًا بل درجات مدّ (كشيدة).
+   المعتمد للعناوين هو الوزن الطبيعي (mob 100)، والمدّ الطويل (mob 800)
+   يُستخدم كخط عرض خاص عند الحاجة فقط عبر الفئة .zain-long */
+@font-face{
+  font-family:"Zain";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("brand/alfont_com_zainpcv2mob100-zainpcv2.woff2") format("woff2");
+}
+@font-face{
+  font-family:"Zain Long";font-style:normal;font-weight:100 900;font-display:swap;
+  src:url("brand/alfont_com_zainpcv2mob800-zainpcv2.woff2") format("woff2");
+}
+
+/* ---------- KO Sans — فقرات عربية ---------- */
+@font-face{font-family:"KO Sans";font-weight:100;font-style:normal;font-display:swap;src:url("brand/KOSans-Thin.woff2") format("woff2")}
+@font-face{font-family:"KO Sans";font-weight:200;font-style:normal;font-display:swap;src:url("brand/KOSans-ExtraLight.woff2") format("woff2")}
+@font-face{font-family:"KO Sans";font-weight:300;font-style:normal;font-display:swap;src:url("brand/KOSans-Light.woff2") format("woff2")}
+@font-face{font-family:"KO Sans";font-weight:400;font-style:normal;font-display:swap;src:url("brand/KOSans-Regular.woff2") format("woff2")}
+@font-face{font-family:"KO Sans";font-weight:500;font-style:normal;font-display:swap;src:url("brand/KOSans-Medium.woff2") format("woff2")}
+@font-face{font-family:"KO Sans";font-weight:600;font-style:normal;font-display:swap;src:url("brand/KOSans-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"KO Sans";font-weight:700;font-style:normal;font-display:swap;src:url("brand/KOSans-Bold.woff2") format("woff2")}
+
+/* ---------- Alexandria — لاتيني وأرقام ---------- */
+@font-face{font-family:"Alexandria";font-weight:100;font-style:normal;font-display:swap;src:url("brand/Alexandria-Thin.woff2") format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:200;font-style:normal;font-display:swap;src:url("brand/Alexandria-ExtraLight.woff2") format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:300;font-style:normal;font-display:swap;src:url("brand/Alexandria-Light.woff2") format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:400;font-style:normal;font-display:swap;src:url("brand/Alexandria-Regular.woff2") format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:500;font-style:normal;font-display:swap;src:url("brand/Alexandria-Medium.woff2") format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:600;font-style:normal;font-display:swap;src:url("brand/Alexandria-SemiBold.woff2") format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:700;font-style:normal;font-display:swap;src:url("brand/Alexandria-Bold.woff2") format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:800;font-style:normal;font-display:swap;src:url("brand/Alexandria-ExtraBold.woff2") format("woff2")}
+@font-face{font-family:"Alexandria";font-weight:900;font-style:normal;font-display:swap;src:url("brand/Alexandria-Black.woff2") format("woff2")}
