@@ -2146,3 +2146,64 @@ body.lang-en .ftr__top{grid-template-columns:1.2fr 1fr 1fr 1fr auto;gap:28px}
 .ftr__by::before{content:"·";margin-inline:10px 2px;color:var(--mute-2)}
 .ftr__by img{height:14px;opacity:.8}
 .ftr__by[href]:hover img{opacity:1}
+
+/* ---------- كاردات الأعمال لكل تصنيف ---------- */
+.wcard__badge{
+  position:absolute;top:14px;inset-inline-start:14px;z-index:2;
+  display:inline-flex;align-items:baseline;gap:6px;padding:7px 13px;border-radius:999px;
+  background:var(--green);color:var(--black);
+}
+.wcard__badge b{font:800 15px/1 var(--f-lat)}
+.wcard__badge i{font-style:normal;font-size:12px;font-weight:600}
+.wcard__badge--soon{background:rgba(255,255,255,.1);color:var(--white);border:1px solid rgba(255,255,255,.18)}
+.wcard__ph{
+  position:absolute;inset:0;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 40%,rgba(146,224,161,.16),transparent 60%),
+             linear-gradient(rgba(146,224,161,.07) 1px,transparent 1px) 0 0/34px 34px,
+             linear-gradient(90deg,rgba(146,224,161,.07) 1px,transparent 1px) 0 0/34px 34px,var(--ink-2);
+}
+.wcard__ph img{width:30%;opacity:.22}
+.wcard--soon{cursor:default}
+.wcard--soon:hover{transform:none}
+.success-stories.is-source{display:none}
+/* على الأجهزة اللمسية لا يوجد مرور بالماوس — تظهر الأعمال بألوانها */
+@media (hover:none){.wcard__media>img{filter:none}}
+
+/* نافذة قصة الحملة */
+.case-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:clamp(14px,3vw,42px);opacity:0;transition:opacity .35s var(--ease)}
+.case-modal.is-open{opacity:1}
+.case-modal[hidden]{display:none}
+.case-modal__backdrop{position:absolute;inset:0;border:0;background:rgba(0,5,2,.88);backdrop-filter:blur(14px);cursor:pointer}
+.case-modal__panel{
+  position:relative;width:min(1120px,94vw);max-height:90vh;overflow:auto;
+  border:1px solid rgba(146,224,161,.28);border-radius:24px;background:rgb(2,8,5);
+  box-shadow:0 34px 100px rgba(0,0,0,.78);transform:translateY(18px) scale(.98);transition:transform .45s var(--ease);
+}
+.case-modal.is-open .case-modal__panel{transform:none}
+.case-modal__close{
+  position:sticky;top:14px;float:left;margin:14px;z-index:3;display:grid;place-items:center;width:42px;height:42px;
+  border:1px solid rgba(146,224,161,.28);border-radius:50%;background:rgba(146,224,161,.08);color:var(--green);font-size:28px;line-height:1;cursor:pointer;
+}
+.case-modal .success-story{width:100%;max-width:none;flex:none;margin:0;opacity:1;transform:none;border:0}
+body.case-is-open{overflow:hidden}
+
+/* ---------- العملاء تحت الشريط الأخضر — شعارات بلا حاويات ---------- */
+.clients.clients--strip{padding:clamp(48px,6vw,84px) 0 clamp(40px,5vw,72px)}
+.clients--strip .sec__head{margin-bottom:clamp(22px,3vw,36px)}
+.clients--strip .clients__title{font-size:clamp(28px,3vw,42px);max-width:none}
+.clients--strip .clients__title span{display:inline;white-space:nowrap}
+.clients--strip .clients__title span + span::before{content:" "}
+.partner-gallery.partner-gallery--slider{gap:26px}
+.cslider__track{gap:clamp(40px,5vw,72px);align-items:center}
+.cslider__item{width:auto;height:64px;padding:0;border:0;border-radius:0;background:none}
+.cslider__item img{height:52px;width:auto;max-width:170px;max-height:none;object-fit:contain;opacity:.72}
+.cslider__item:hover{transform:none}
+.cslider__item:hover img{opacity:1}
+@media (max-width:640px){.cslider__item{width:auto;height:46px}.cslider__item img{height:36px;max-width:120px}}
+
+/* ---------- شعار سكوب ميديا في التذييل ---------- */
+.ftr__logo.ftr__logo--en{width:auto;height:46px;max-width:220px;aspect-ratio:auto;object-position:right center}
+
+/* ---------- الهيرو: بلا خط سفلي ولا إطار ولا مؤشر تمرير ---------- */
+.hero__row{border-bottom:0}
+.hero .cropframe,.hero__scroll{display:none}

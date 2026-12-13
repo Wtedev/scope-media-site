@@ -206,8 +206,6 @@
 
     drawBeam(S, T, flick);
     syncBeamMask(S, T);
-    drawDust(S, T, flick);
-    drawStreaks();
 
     // تمرير موضع بركة الضوء إلى CSS لإضاءة النص نفسه
     hero.style.setProperty("--sx", ((T.x / w) * 100).toFixed(2) + "%");
@@ -231,7 +229,6 @@
     const S = src(), T = home();
     drawBeam(S, T, 1);
     syncBeamMask(S, T);
-    drawDust(S, T, 1);
     hero.style.setProperty("--sx", "66%");
     hero.style.setProperty("--sy", "38%");
   } else {

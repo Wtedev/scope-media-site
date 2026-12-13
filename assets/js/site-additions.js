@@ -5,6 +5,101 @@
   /* ---------- الأعمال: الإبداع / التسويق / الإنتاج المرئي ---------- */
   const work = document.querySelector("#work");
   if (work) {
+    const esc = (t) => String(t || "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const card = (o) => `<a class="wcard wcard--${o.kind} reveal" ${o.attrs}>
+      <div class="wcard__media">${o.media}</div>
+      <div class="wcard__foot"><b>${esc(o.title)}</b><span>${esc(o.sub)}</span></div></a>`;
+    const groupOf = (cat) => work.querySelector(`.wgroup[data-cat="${cat}"]`);
+    const afterHead = (g, el) => g.querySelector(".wgroup__head").after(el);
+
+    /* الإنتاج المرئي: «بنتي السنعة» تصير كارت أول بين بقية الأعمال */
+    const prod = groupOf("production");
+    const feat = prod?.querySelector(".feature");
+    const pgrid = prod?.querySelector(".grid-work");
+    if (feat && pgrid) {
+      const a = feat.querySelector(".feature__media");
+      const img = feat.querySelector(".feature__preview");
+      const kind = feat.querySelector(".feature__kind")?.textContent.trim() || "";
+      pgrid.insertAdjacentHTML("afterbegin", card({
+        kind: "feature",
+        attrs: `href="${esc(a?.href)}" target="_blank" rel="noopener" data-cursor="شاهد"`,
+        media: `<img src="${esc(img?.getAttribute("src"))}" alt="${esc(img?.alt)}" loading="lazy" decoding="async" /><span class="play play--sm"><i></i></span><span class="wcard__badge"><b>30</b><i>حلقة على شاهد</i></span>`,
+        title: feat.querySelector("h3")?.textContent.trim(),
+        sub: kind + " — موسم كامل",
+      }));
+      feat.remove();
+    }
+
+    /* التسويق: كل حملة كارت، والقصة كاملة في نافذة منبثقة */
+    const mkt = groupOf("marketing");
+    const stories = mkt ? [...mkt.querySelectorAll(".success-story")] : [];
+    if (stories.length) {
+      const grid = document.createElement("div");
+      grid.className = "grid-work grid-work--cases";
+      grid.innerHTML = stories.map((st, i) => {
+        const img = st.querySelector(".success-story__image");
+        const b = st.querySelector(".success-story__badge b")?.textContent.trim();
+        const bi = st.querySelector(".success-story__badge i")?.textContent.trim();
+        const h = st.querySelector("h3");
+        return card({
+          kind: "case",
+          attrs: `href="#case-${i + 1}" data-case="${i}" data-cursor="القصة"`,
+          media: `<img src="${esc(img?.getAttribute("src"))}" alt="${esc(img?.alt)}" loading="lazy" decoding="async" />${b ? `<span class="wcard__badge"><b>${esc(b)}</b><i>${esc(bi)}</i></span>` : ""}`,
+          title: h ? h.innerText.replace(/\s+/g, " ").trim() : "",
+          sub: st.querySelector(".success-story__meta p")?.textContent.trim(),
+        });
+      }).join("");
+      afterHead(mkt, grid);
+      mkt.querySelector(".success-stories")?.classList.add("is-source");
+
+      const modal = document.createElement("div");
+      modal.className = "case-modal"; modal.hidden = true;
+      modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true"); modal.setAttribute("aria-label", "قصة الحملة");
+      modal.innerHTML = `<button class="case-modal__backdrop" type="button" aria-label="إغلاق"></button>
+        <div class="case-modal__panel"><button class="case-modal__close" type="button" aria-label="إغلاق">×</button><div class="case-modal__body"></div></div>`;
+      document.body.append(modal);
+      const body = modal.querySelector(".case-modal__body");
+      let opener = null;
+      const close = () => { modal.classList.remove("is-open"); document.body.classList.remove("case-is-open"); setTimeout(() => (modal.hidden = true), 320); opener?.focus({ preventScroll: true }); };
+      grid.addEventListener("click", (e) => {
+        const a = e.target.closest("[data-case]"); if (!a) return;
+        e.preventDefault(); opener = a;
+        const st = stories[+a.dataset.case].cloneNode(true);
+        st.classList.remove("reveal"); st.classList.add("in");
+        st.querySelectorAll(".reveal").forEach((x) => x.classList.add("in"));
+        body.replaceChildren(st);
+        modal.hidden = false; void modal.offsetWidth; modal.classList.add("is-open");
+        document.body.classList.add("case-is-open");
+        modal.querySelector(".case-modal__close").focus({ preventScroll: true });
+      });
+      modal.querySelectorAll(".case-modal__backdrop, .case-modal__close").forEach((b) => b.addEventListener("click", close));
+      addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+    }
+
+    /* الإبداع: أعمال الهويات إن وُجدت، وإلا كاردات مؤقتة حتى تُضاف الأعمال */
+    const cre = groupOf("creative");
+    if (cre) {
+      cre.querySelector(".brand-cases--identity")?.remove();
+      const idGrid = cre.querySelector("#identityGrid");
+      if (!idGrid || !idGrid.children.length) {
+        const grid = document.createElement("div");
+        grid.className = "grid-work grid-work--creative";
+        const icon = "assets/img/brand/scope-media-icon-white.svg";
+        grid.innerHTML = [["هوية بصرية", "الهوية والنظام البصري"], ["تصاميم السوشال ميديا", "محتوى بصري للمنصات"], ["ملف تعريفي", "الملفات التعريفية والعروض"]]
+          .map(([t, s]) => card({
+            kind: "soon",
+            attrs: `href="#work" aria-disabled="true" tabindex="-1"`,
+            media: `<span class="wcard__ph"><img src="${icon}" alt="" aria-hidden="true" /></span><span class="wcard__badge wcard__badge--soon"><i>قريبًا</i></span>`,
+            title: t, sub: s,
+          })).join("");
+        afterHead(cre, grid);
+        grid.addEventListener("click", (e) => { if (e.target.closest(".wcard--soon")) e.preventDefault(); });
+      }
+    }
+
+    if (typeof window.SCOPE_REVEAL === "function") window.SCOPE_REVEAL();
+    else work.querySelectorAll(".wcard.reveal").forEach((e) => e.classList.add("in"));
+
     work.querySelectorAll(".wgroup").forEach((g) => {
       // مجموعة بلا محتوى بعد العنوان تُحذف هي وزرّها
       if (g.children.length <= 1) {
