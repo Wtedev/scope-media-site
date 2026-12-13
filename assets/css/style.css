@@ -2318,3 +2318,39 @@ body.case-is-open{overflow:hidden}
   margin-inline-start:auto;padding:4px 10px;border-radius:999px;
   font:600 12px/1 var(--f-lat);color:var(--green);border:1px solid rgba(146,224,161,.32);
 }
+
+/* ---------- الأعمال: صفوف للأسفل بدل التمرير الأفقي ---------- */
+.wslider__nav{display:none}
+.wslider__track{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;
+  overflow:visible;scroll-snap-type:none;padding:6px 0 0;margin:0;
+}
+.wslider__track>.wcard{flex:none;min-width:0}
+@media (max-width:980px){.wslider__track{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.wslider__track{grid-template-columns:1fr;gap:14px;margin:0;padding-inline:0}}
+
+/* ---------- التوقيع الختامي في التذييل ---------- */
+.finale{position:relative;overflow:hidden;text-align:center;padding:clamp(100px,13vw,180px) 0 clamp(70px,8vw,110px)}
+.finale__aurora{position:absolute;pointer-events:none;filter:blur(26px);border-radius:50%}
+.finale__aurora--a{width:960px;height:620px;bottom:-230px;left:50%;margin-left:-480px;
+  background:radial-gradient(circle,rgba(146,224,161,.55) 0%,rgba(146,224,161,.26) 26%,rgba(79,190,120,.1) 50%,rgba(79,190,120,.03) 66%,transparent 80%)}
+.finale__aurora--b{width:560px;height:440px;bottom:-190px;inset-inline-start:2%;
+  background:radial-gradient(circle,rgba(254,104,6,.26) 0%,rgba(254,104,6,.12) 32%,rgba(254,104,6,.03) 56%,transparent 76%)}
+.finale__inner{position:relative;z-index:1}
+.finale__type{position:relative;display:grid;justify-items:center}
+.finale__bold{position:relative;z-index:2;font-family:var(--f-disp);font-weight:900;font-size:clamp(64px,11vw,176px);line-height:1.12;color:#EEF6EF}
+.finale__bold span{display:inline-block;clip-path:inset(0 0 100% 0);transform:translateY(20%);transition:clip-path 1.2s cubic-bezier(.2,.8,.2,1),transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.finale.write .finale__bold span{clip-path:inset(-10% 0 -10% 0);transform:none}
+.finale__script{position:relative;z-index:1;width:min(980px,96%);height:auto;margin-top:-4.6vw;overflow:visible}
+.finale__script text{
+  font-family:"Aref Ruqaa",var(--f-disp);font-weight:700;font-size:170px;
+  fill:#4C7556;fill-opacity:0;stroke:var(--green);stroke-width:1.4;stroke-opacity:.9;
+  stroke-dasharray:5000;stroke-dashoffset:5000;
+}
+.finale.write .finale__script text{animation:finaleDraw 3.4s cubic-bezier(.45,.05,.3,1) forwards,finaleFill 1.2s ease 2.4s forwards}
+.finale.done .finale__script text{animation:none;stroke-dashoffset:0;fill-opacity:.9}
+@keyframes finaleDraw{to{stroke-dashoffset:0}}
+@keyframes finaleFill{to{fill-opacity:.9;stroke-opacity:.35}}
+.finale__line{color:var(--mute);margin:clamp(28px,3vw,42px) auto 0;max-width:46ch;font-size:18px}
+.finale__btn{margin-top:26px}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

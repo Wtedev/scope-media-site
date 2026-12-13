@@ -199,4 +199,22 @@
       gal.classList.add("partner-gallery--slider");
     }
   }
+
+  /* ---------- التوقيع الختامي: كتابة الخط اليدوي عند الظهور ---------- */
+  const fin = document.querySelector(".finale");
+  if (fin) {
+    const sv = fin.querySelector(".finale__script"), tx = sv.querySelector("text");
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fit = () => {
+      try {
+        const b = tx.getBBox(); if (!b.width) return;
+        sv.setAttribute("viewBox", `${b.x - 30} ${b.y - 20} ${b.width + 60} ${b.height + 40}`);
+        const len = Math.min(9000, Math.max(600, Math.round((tx.getComputedTextLength() || b.width) * 1.9)));
+        tx.style.strokeDasharray = len; if (!fin.classList.contains("write")) tx.style.strokeDashoffset = len;
+      } catch (e) {}
+    };
+    fit(); document.fonts && document.fonts.ready.then(fit);
+    if (reduce) fin.classList.add("write", "done");
+    else new IntersectionObserver((es, io) => { if (es[0].isIntersecting) { fit(); fin.classList.add("write"); io.disconnect(); } }, { threshold: 0.35 }).observe(fin);
+  }
 })();
