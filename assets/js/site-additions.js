@@ -43,7 +43,7 @@
         const h = st.querySelector("h3");
         return card({
           kind: "case",
-          attrs: `href="#case-${i + 1}" data-case="${i}" data-cursor="القصة"`,
+          attrs: `href="#case-${i + 1}" data-case="${i}" data-cursor="القصة" data-client="${esc(st.querySelector(".success-story__meta p")?.textContent.trim())}"`,
           media: `<img src="${esc(img?.getAttribute("src"))}" alt="${esc(img?.alt)}" loading="lazy" decoding="async" />${b ? `<span class="wcard__badge"><b>${esc(b)}</b><i>${esc(bi)}</i></span>` : ""}`,
           title: h ? h.innerText.replace(/\s+/g, " ").trim() : "",
           sub: st.querySelector(".success-story__meta p")?.textContent.trim(),
@@ -114,6 +114,16 @@
         const media = c.querySelector(".wcard__media");
         if (type && media && !media.querySelector(".wcard__type")) media.insertAdjacentHTML("beforeend", `<span class="wcard__type">${type}</span>`);
         c.querySelector(".wcard__foot")?.insertAdjacentHTML("beforeend", `<span class="wcard__cta"><em>${CTA[kind]}</em><i aria-hidden="true"></i></span>`);
+        /* شعار العميل والسنة — من content/site.js (workMeta) */
+        const META = (window.SCOPE_CONTENT && window.SCOPE_CONTENT.workMeta) || {};
+        const ttl = c.querySelector(".wcard__foot b")?.textContent.trim() || "";
+        const subTxt = (sub?.textContent || "") + " " + (c.dataset.client || "");
+        const key = META[ttl] ? ttl : Object.keys(META).find((k) => k[0] !== "_" && subTxt.includes(k));
+        const m = key ? META[key] : null;
+        if (m && (m.logo || m.year)) {
+          const foot = c.querySelector(".wcard__foot");
+          foot.insertAdjacentHTML("afterbegin", `<div class="wcard__meta">${m.logo ? `<img class="wcard__logo" src="${m.logo}" alt="${m.client || ""}" loading="lazy" />` : `<span class="wcard__client">${m.client || ""}</span>`}${m.year ? `<span class="wcard__year">${m.year}</span>` : ""}</div>`);
+        }
         c.classList.add("wcard--ux");
       });
       const head = g.querySelector(".wgroup__head");

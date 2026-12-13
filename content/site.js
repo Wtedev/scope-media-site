@@ -1294,5 +1294,53 @@ window.SCOPE_CONTENT = {
     "identity": true,
     "clients": true,
     "reviews": true
+  },
+  "workMeta": {
+    "_note": "لكل عمل: year السنة، logo شعار العميل. المفتاح اسم العمل أو اسم العميل.",
+    "بنتي السنعة": {
+      "year": "",
+      "logo": "assets/img/partners/partner-03.png",
+      "client": "SBC"
+    },
+    "فريق يصنع بطل": {
+      "year": "",
+      "logo": "",
+      "client": ""
+    },
+    "الرعاية النهارية": {
+      "year": "",
+      "logo": "",
+      "client": ""
+    },
+    "جمعية إرواء": {
+      "year": "",
+      "logo": "assets/img/partners/partner-01.png",
+      "client": "جمعية إرواء"
+    },
+    "خطوة": {
+      "year": "",
+      "logo": "assets/img/partners/partner-07.png",
+      "client": "أكتف موفمنت"
+    },
+    "تسويق لفرصة": {
+      "year": "",
+      "logo": "",
+      "client": "الميناء الجاف بالقصيم"
+    },
+    "صح بدنك": {
+      "year": "",
+      "logo": "",
+      "client": ""
+    },
+    "أكتف موفمنت": {
+      "year": "",
+      "logo": "assets/img/partners/partner-07.png",
+      "client": "أكتف موفمنت"
+    },
+    "قدراتي": {
+      "year": "",
+      "logo": "",
+      "client": "قدراتي"
+    }
   }
 };
