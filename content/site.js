@@ -1296,51 +1296,78 @@ window.SCOPE_CONTENT = {
     "reviews": true
   },
   "workMeta": {
-    "_note": "لكل عمل: year السنة، logo شعار العميل. المفتاح اسم العمل أو اسم العميل.",
+    "_note": "لكل عمل: year السنة، logo شعار العميل، client اسم العميل، service نوع الخدمة. المفتاح اسم العمل أو اسم العميل.",
     "بنتي السنعة": {
-      "year": "",
+      "year": "2025",
       "logo": "assets/img/partners/partner-03.png",
-      "client": "SBC"
+      "client": "SBC",
+      "service": "برامج تلفزيونية"
     },
     "فريق يصنع بطل": {
       "year": "",
       "logo": "",
-      "client": ""
+      "client": "",
+      "service": "الأفلام القصيرة"
     },
     "الرعاية النهارية": {
       "year": "",
       "logo": "",
-      "client": ""
+      "client": "",
+      "service": "الأفلام القصيرة"
     },
     "جمعية إرواء": {
       "year": "",
       "logo": "assets/img/partners/partner-01.png",
-      "client": "جمعية إرواء"
+      "client": "جمعية إرواء",
+      "service": "موشن جرافيك"
     },
     "خطوة": {
       "year": "",
       "logo": "assets/img/partners/partner-07.png",
-      "client": "أكتف موفمنت"
+      "client": "أكتف موفمنت",
+      "service": "الأفلام القصيرة"
     },
     "تسويق لفرصة": {
       "year": "",
       "logo": "",
-      "client": "الميناء الجاف بالقصيم"
+      "client": "الميناء الجاف بالقصيم",
+      "service": "الإعلانات المرئية"
     },
     "صح بدنك": {
       "year": "",
       "logo": "",
-      "client": ""
+      "client": "",
+      "service": "الإعلانات المرئية"
     },
     "أكتف موفمنت": {
       "year": "",
       "logo": "assets/img/partners/partner-07.png",
-      "client": "أكتف موفمنت"
+      "client": "أكتف موفمنت",
+      "service": "إدارة الحملات الإعلانية"
     },
     "قدراتي": {
       "year": "",
       "logo": "",
-      "client": "قدراتي"
+      "client": "قدراتي",
+      "service": "إدارة الحملات الإعلانية"
+    },
+    "هوية بصرية": {
+      "service": "الهويات البصرية",
+      "client": "",
+      "logo": "",
+      "year": ""
+    },
+    "تصاميم السوشال ميديا": {
+      "service": "تصاميم السوشال ميديا",
+      "client": "",
+      "logo": "",
+      "year": ""
+    },
+    "ملف تعريفي": {
+      "service": "الملفات التعريفية والعروض",
+      "client": "",
+      "logo": "",
+      "year": ""
     }
   }
 };

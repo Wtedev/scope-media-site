@@ -2379,3 +2379,83 @@ body.case-is-open{overflow:hidden}
 .brand-moment{border-block:0}
 .ftr{border-top:0;background:var(--black)}
 .ftr .finale{margin-top:calc(-1 * clamp(50px,7vw,90px))}
+
+/* السنة فوق الصورة مقابل نوع الخدمة */
+.wcard__media .wcard__year{
+  position:absolute;top:14px;inset-inline-start:14px;z-index:2;margin:0;
+  padding:6px 11px;border-radius:999px;font:700 12px/1 var(--f-lat);
+  color:var(--black);background:var(--green);border:0;
+}
+.wcard__meta{justify-content:flex-start}
+.wcard__logo{height:26px;max-width:120px}
+
+/* ================================================================
+   نافذة المشروع
+   ================================================================ */
+.pm{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:clamp(10px,2.4vw,32px);opacity:0;transition:opacity .35s var(--ease)}
+.pm.is-open{opacity:1}
+.pm[hidden]{display:none}
+.pm__backdrop{position:absolute;inset:0;border:0;background:rgba(0,4,2,.9);backdrop-filter:blur(16px);cursor:pointer}
+.pm__panel{
+  position:relative;display:flex;flex-direction:column;width:min(1080px,100%);max-height:min(92vh,980px);outline:none;
+  border:1px solid rgba(146,224,161,.22);border-radius:26px;overflow:hidden;background:#030806;
+  box-shadow:0 40px 120px rgba(0,0,0,.8),0 0 70px rgba(79,190,120,.08);
+  transform:translateY(24px) scale(.985);transition:transform .5s var(--ease);
+}
+.pm.is-open .pm__panel{transform:none}
+.pm__top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px 14px 14px;border-bottom:1px solid var(--line-2);flex:none}
+.pm__crumb{margin:0;display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute)}
+.pm__crumb b{color:var(--green);font-weight:700}
+.pm__crumb i{font-style:normal;opacity:.5}
+.pm__ctrl{display:flex;gap:8px}
+.pm__btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:transparent;color:var(--white);font-size:16px;cursor:pointer;transition:background .3s var(--ease),color .3s var(--ease),border-color .3s,opacity .3s}
+.pm__btn:hover:not(:disabled){background:var(--green);color:var(--black);border-color:var(--green)}
+.pm__btn:disabled{opacity:.28;cursor:default}
+.pm__btn--x{font-size:24px;line-height:1}
+.pm__scroll{overflow:auto;overscroll-behavior:contain}
+.pm__media{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden}
+.pm__media img{width:100%;height:100%;object-fit:cover;display:block}
+.pm__media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pm__media::after{content:"";position:absolute;inset:auto 0 0;height:30%;background:linear-gradient(transparent,#030806);pointer-events:none}
+.pm__media--video iframe ~ *,.pm__media--video:has(iframe)::after{display:none}
+.pm__play{
+  position:absolute;inset:0;margin:auto;z-index:2;width:86px;height:86px;border-radius:50%;cursor:pointer;
+  border:1px solid rgba(255,255,255,.4);background:rgba(146,224,161,.92);display:grid;place-items:center;
+  box-shadow:0 0 0 12px rgba(146,224,161,.16);transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+}
+.pm__play:hover{transform:scale(1.07);box-shadow:0 0 0 18px rgba(146,224,161,.18)}
+.pm__play i{width:0;height:0;border-style:solid;border-width:13px 0 13px 21px;border-color:transparent transparent transparent #000;margin-left:6px}
+.pm__badge{position:absolute;z-index:2;bottom:22px;inset-inline-start:22px;display:inline-flex;align-items:baseline;gap:8px;padding:10px 16px;border-radius:999px;background:var(--green);color:var(--black)}
+.pm__badge b{font:800 22px/1 var(--f-lat)}
+.pm__badge i{font-style:normal;font-size:13px;font-weight:700}
+.pm__body{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:clamp(24px,4vw,56px);padding:clamp(24px,3.4vw,44px)}
+.pm__scope{margin:0 0 8px;color:var(--green);font-size:13.5px;font-weight:600}
+.pm__title{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(30px,3.6vw,50px);line-height:1.15}
+.pm__lead{margin:16px 0 0;color:rgba(255,255,255,.74);font-size:16.5px;line-height:1.95;max-width:60ch}
+.pm__stats{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.pm__stats li{padding:18px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,var(--g-10),transparent)}
+.pm__stats b{display:block;font:800 clamp(26px,2.6vw,34px)/1 var(--f-lat);color:var(--green)}
+.pm__stats span{display:block;margin-top:8px;color:var(--mute);font-size:13px}
+.pm__why{margin-top:22px;padding:18px 20px;border-inline-start:3px solid var(--green);background:rgba(146,224,161,.06);border-radius:4px 14px 14px 4px}
+.pm__why b{display:block;color:var(--white);margin-bottom:6px}
+.pm__why p{margin:0;color:var(--mute);line-height:1.85}
+.pm__links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.pm__facts{margin:0;display:grid;align-content:start;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pm__fact{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line-2)}
+.pm__fact:last-child{border-bottom:0}
+.pm__fact dt{color:var(--mute-2);font-size:13px}
+.pm__fact dd{margin:0;color:var(--white);font-weight:700;font-size:14px;text-align:left}
+.pm__logo{height:26px;width:auto;max-width:120px;object-fit:contain;filter:brightness(0) invert(1)}
+.pm__gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;padding:0 clamp(24px,3.4vw,44px) clamp(24px,3vw,36px)}
+.pm__gallery figure{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line-2);aspect-ratio:16/10}
+.pm__gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.pm__cta{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 clamp(24px,3.4vw,44px) clamp(24px,3.4vw,40px);padding:20px 24px;border-radius:18px;background:var(--green);color:var(--black)}
+.pm__cta p{margin:0;font-family:var(--f-disp);font-weight:900;font-size:clamp(20px,2vw,26px)}
+.pm__cta .btn{background:#000;color:var(--white)}
+html.pm-on,html.pm-on body{overflow:hidden}
+@media (max-width:820px){
+  .pm{padding:0;place-items:end center}
+  .pm__panel{max-height:94vh;border-radius:22px 22px 0 0;border-bottom:0}
+  .pm__body{grid-template-columns:1fr}
+  .pm__cta{flex-direction:column;align-items:stretch;text-align:center}
+}
