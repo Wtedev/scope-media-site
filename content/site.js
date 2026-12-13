@@ -1246,7 +1246,7 @@ window.SCOPE_CONTENT = {
     "ticker": true,
     "stats": true,
     "vision": true,
-    "values": true,
+    "values": false,
     "brandMoment": true,
     "services": true,
     "work": true,
