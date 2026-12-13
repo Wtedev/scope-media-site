@@ -97,6 +97,32 @@
       }
     }
 
+    /* ---------- تجربة الكارد: نوع العمل + إجراء واضح دائم الظهور ---------- */
+    const CTA = { case: "اقرأ القصة", soon: "قريبًا", feature: "شاهد على شاهد", video: "شاهد العمل" };
+    work.querySelectorAll(".wgroup").forEach((g) => {
+      const cat = g.dataset.cat;
+      const cards = g.querySelectorAll(".wcard");
+      cards.forEach((c) => {
+        if (c.dataset.ux) return; c.dataset.ux = "1";
+        const kind = c.classList.contains("wcard--case") ? "case" : c.classList.contains("wcard--soon") ? "soon"
+          : c.classList.contains("wcard--feature") ? "feature" : "video";
+        const sub = c.querySelector(".wcard__foot span");
+        let type = "";
+        if (kind === "case") type = "حملة تسويقية";
+        else if (kind === "soon") type = "إبداع";
+        else if (sub) { const t = sub.textContent.split("—")[0].trim(); type = t; const rest = sub.textContent.split("—").slice(1).join("—").trim(); if (rest) sub.textContent = rest; }
+        const media = c.querySelector(".wcard__media");
+        if (type && media && !media.querySelector(".wcard__type")) media.insertAdjacentHTML("beforeend", `<span class="wcard__type">${type}</span>`);
+        c.querySelector(".wcard__foot")?.insertAdjacentHTML("beforeend", `<span class="wcard__cta"><em>${CTA[kind]}</em><i aria-hidden="true"></i></span>`);
+        c.classList.add("wcard--ux");
+      });
+      const head = g.querySelector(".wgroup__head");
+      if (head && cards.length && !head.querySelector(".wgroup__count")) {
+        const n = cards.length, soon = g.querySelector(".wcard--soon");
+        head.querySelector("h3").insertAdjacentHTML("afterend", `<span class="wgroup__count">${soon ? "قريبًا" : n + (n > 2 && n < 11 ? " أعمال" : " عمل")}</span>`);
+      }
+    });
+
     if (typeof window.SCOPE_REVEAL === "function") window.SCOPE_REVEAL();
     else work.querySelectorAll(".wcard.reveal").forEach((e) => e.classList.add("in"));
 
