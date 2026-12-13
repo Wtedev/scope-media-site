@@ -328,7 +328,7 @@
 
   /* ---------- الحملات ---------- */
   if (C.campaigns) {
-    const bw = $(".brand-work");
+    const bw = $(".brand-work") || $('.wgroup[data-cat="marketing"]');
     if (bw) {
       const tagEl = bw.querySelector(".tag");
       if (tagEl && ar(C.campaigns.tag)) tagEl.innerHTML = "<i></i>" + ar(C.campaigns.tag);

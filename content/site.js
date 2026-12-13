@@ -200,8 +200,76 @@ window.SCOPE_CONTENT = {
     "cards": [
       {
         "title": {
-          "ar": "الإنتاج المرئي",
-          "en": "Visual Production"
+          "ar": "الحلول الإبداعية",
+          "en": "Creative Solutions"
+        },
+        "desc": {
+          "ar": "نبني هويات وأنظمة بصرية تعبّر عن جوهر العلامة، ونصمم كل نقطة اتصال بلغة بصرية واحدة تُعرف قبل أن تُقرأ.",
+          "en": "We build identities and visual systems that express the core of a brand, designing every touchpoint in one recognizable visual language."
+        },
+        "items": [
+          {
+            "ar": "الهويات البصرية والرقمية",
+            "en": "Visual & digital identities"
+          },
+          {
+            "ar": "الاتجاه البصري للعلامة",
+            "en": "Brand visual direction"
+          },
+          {
+            "ar": "التصاميم الجرافيكية",
+            "en": "Graphic design"
+          },
+          {
+            "ar": "تصاميم السوشال ميديا",
+            "en": "Social media design"
+          },
+          {
+            "ar": "الملفات التعريفية والعروض",
+            "en": "Company profiles & decks"
+          },
+          {
+            "ar": "المطبوعات والتغليف",
+            "en": "Print & packaging"
+          }
+        ]
+      },
+      {
+        "title": {
+          "ar": "الحلول التسويقية",
+          "en": "Marketing Solutions"
+        },
+        "desc": {
+          "ar": "نقود حضور العلامات التجارية عبر حلول تسويقية متكاملة تحقق نموًا مستدامًا وأثرًا ملموسًا.",
+          "en": "We lead brand presence with integrated marketing solutions that drive sustainable growth and tangible impact."
+        },
+        "items": [
+          {
+            "ar": "إعداد الاستراتيجيات التسويقية",
+            "en": "Marketing strategy"
+          },
+          {
+            "ar": "إدارة منصات التواصل الاجتماعي",
+            "en": "Social media management"
+          },
+          {
+            "ar": "كتابة المحتوى التسويقي",
+            "en": "Marketing copywriting"
+          },
+          {
+            "ar": "إدارة الحملات الإعلانية",
+            "en": "Ad campaign management"
+          },
+          {
+            "ar": "تحليل الأداء وقياس النتائج",
+            "en": "Performance analytics"
+          }
+        ]
+      },
+      {
+        "title": {
+          "ar": "حلول الإنتاج المرئي",
+          "en": "Visual Production Solutions"
         },
         "desc": {
           "ar": "نحوّل الأفكار إلى صورة ومعنى، انطلاقًا من توليد الفكرة وكتابة المحتوى وتنفيذه، انتهاءً بتقديمه كمنتجٍ مرئي متكامل — من خلال أمهر الخبرات وأحدث التقنيات.",
@@ -237,52 +305,12 @@ window.SCOPE_CONTENT = {
             "en": "Motion Graphics"
           },
           {
-            "ar": "محتوى التواصل الاجتماعي السريع (ريلز)",
-            "en": "Fast social content (Reels)"
+            "ar": "ريلز ومحتوى سريع",
+            "en": "Reels & short-form"
           },
           {
             "ar": "تغطية الفعاليات والمؤتمرات",
             "en": "Events & conference coverage"
-          }
-        ]
-      },
-      {
-        "title": {
-          "ar": "الحلول التسويقية",
-          "en": "Marketing Solutions"
-        },
-        "desc": {
-          "ar": "نقود حضور العلامات التجارية عبر حلول تسويقية متكاملة تحقق نموًا مستدامًا وأثرًا ملموسًا.",
-          "en": "We lead brand presence with integrated marketing solutions that drive sustainable growth and tangible impact."
-        },
-        "items": [
-          {
-            "ar": "إنتاج الهويات البصرية والرقمية",
-            "en": "Visual & digital identity design"
-          },
-          {
-            "ar": "إعداد الاستراتيجيات التسويقية",
-            "en": "Marketing strategy"
-          },
-          {
-            "ar": "إدارة منصات التواصل الاجتماعي",
-            "en": "Social media management"
-          },
-          {
-            "ar": "كتابة المحتوى التسويقي",
-            "en": "Marketing copywriting"
-          },
-          {
-            "ar": "التصاميم الجرافيكية",
-            "en": "Graphic design"
-          },
-          {
-            "ar": "إدارة الحملات الإعلانية",
-            "en": "Ad campaign management"
-          },
-          {
-            "ar": "تحليل الأداء وقياس النتائج",
-            "en": "Performance analysis & reporting"
           }
         ]
       }
@@ -421,7 +449,11 @@ window.SCOPE_CONTENT = {
           "en": "Ad — health campaign"
         }
       }
-    ]
+    ],
+    "tag": {
+      "ar": "أعمالنا",
+      "en": "Our Work"
+    }
   },
   "campaigns": {
     "tag": {
@@ -816,12 +848,16 @@ window.SCOPE_CONTENT = {
     },
     "services": [
       {
-        "ar": "الإنتاج المرئي",
-        "en": "Visual Production"
+        "ar": "الحلول الإبداعية",
+        "en": "Creative Solutions"
       },
       {
         "ar": "الحلول التسويقية",
         "en": "Marketing Solutions"
+      },
+      {
+        "ar": "الإنتاج المرئي",
+        "en": "Visual Production"
       },
       {
         "ar": "مشروع إعلامي",
@@ -865,14 +901,14 @@ window.SCOPE_CONTENT = {
     "credit": {
       "show": true,
       "label": {
-        "ar": "تم تطويره بواسطة",
-        "en": "Designed & built by"
+        "ar": "تم التطوير بواسطة",
+        "en": "Developed by"
       },
       "name": {
         "ar": "مراحل",
         "en": "Phases"
       },
-      "logo": "assets/img/brand/phases-logo.png",
+      "logo": "assets/img/brand/phases-wordmark-en.png",
       "url": ""
     }
   },
@@ -1251,7 +1287,7 @@ window.SCOPE_CONTENT = {
     "services": true,
     "work": true,
     "campaigns": true,
-    "identity": false,
+    "identity": true,
     "clients": true,
     "reviews": true
   }
