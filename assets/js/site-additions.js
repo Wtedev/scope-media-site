@@ -61,7 +61,7 @@
       const body = modal.querySelector(".case-modal__body");
       let opener = null;
       const close = () => { modal.classList.remove("is-open"); document.body.classList.remove("case-is-open"); setTimeout(() => (modal.hidden = true), 320); opener?.focus({ preventScroll: true }); };
-      grid.addEventListener("click", (e) => {
+      work.addEventListener("click", (e) => {
         const a = e.target.closest("[data-case]"); if (!a) return;
         e.preventDefault(); opener = a;
         const st = stories[+a.dataset.case].cloneNode(true);
@@ -93,7 +93,7 @@
             title: t, sub: s,
           })).join("");
         afterHead(cre, grid);
-        grid.addEventListener("click", (e) => { if (e.target.closest(".wcard--soon")) e.preventDefault(); });
+        work.addEventListener("click", (e) => { if (e.target.closest(".wcard--soon")) e.preventDefault(); });
       }
     }
 
@@ -126,25 +126,50 @@
     if (typeof window.SCOPE_REVEAL === "function") window.SCOPE_REVEAL();
     else work.querySelectorAll(".wcard.reveal").forEach((e) => e.classList.add("in"));
 
-    work.querySelectorAll(".wgroup").forEach((g) => {
-      // مجموعة بلا محتوى بعد العنوان تُحذف هي وزرّها
-      if (g.children.length <= 1) {
-        work.querySelector(`.wfilter__btn[data-filter="${g.dataset.cat}"]`)?.remove();
-        g.remove();
-      }
+    /* ---------- سلايدر واحد لكل الأعمال، والتبويبات تصفّيه ---------- */
+    const groups = [...work.querySelectorAll(".wgroup")];
+    const all = groups.flatMap((g) => [...g.querySelectorAll(".wgroup .wcard")].map((c) => { c.dataset.cat = g.dataset.cat; return c; }));
+    const filter = work.querySelector(".wfilter");
+    const bar = document.createElement("div"); bar.className = "wbar";
+    filter.before(bar); bar.append(filter);
+    bar.insertAdjacentHTML("beforeend", `<div class="wslider__nav">
+      <button class="wslider__btn" type="button" data-dir="prev" aria-label="السابق"><span aria-hidden="true">→</span></button>
+      <button class="wslider__btn" type="button" data-dir="next" aria-label="التالي"><span aria-hidden="true">←</span></button></div>`);
+    const slider = document.createElement("div"); slider.className = "wslider";
+    slider.innerHTML = `<div class="wslider__track" tabindex="0" aria-label="الأعمال"></div>`;
+    const track = slider.firstElementChild;
+    all.forEach((c) => track.append(c));
+    bar.after(slider);
+    // المصادر (قصص الحملات ومعرض الهويات) تبقى مخفية في الصفحة
+    const src = document.createElement("div"); src.className = "wsources"; src.hidden = true;
+    groups.forEach((g) => { g.querySelectorAll(".success-stories, #identityGrid").forEach((x) => src.append(x)); g.remove(); });
+    slider.after(src);
+    // تبويب بلا أعمال يُحذف
+    work.querySelectorAll(".wfilter__btn").forEach((b) => {
+      const f = b.dataset.filter;
+      if (f !== "all" && !all.some((c) => c.dataset.cat === f)) b.remove();
     });
     const btns = [...work.querySelectorAll(".wfilter__btn")];
+    const prev = bar.querySelector('[data-dir="prev"]'), next = bar.querySelector('[data-dir="next"]');
+    const step = () => { const c = track.querySelector(".wcard:not([hidden])"); return c ? c.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20) : 300; };
+    const edges = () => {
+      const max = track.scrollWidth - track.clientWidth, pos = Math.abs(track.scrollLeft);
+      prev.disabled = pos < 4; next.disabled = pos > max - 4;
+    };
+    // في RTL يتحرك «التالي» نحو اليسار
+    next.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+    prev.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+    track.addEventListener("scroll", edges, { passive: true });
+    addEventListener("resize", edges, { passive: true });
     btns.forEach((b) => b.addEventListener("click", () => {
       const f = b.dataset.filter;
       btns.forEach((x) => { const on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-selected", String(on)); });
-      work.querySelectorAll(".wgroup").forEach((g) => {
-        const show = f === "all" || g.dataset.cat === f;
-        g.hidden = !show;
-        if (show) g.querySelectorAll(".reveal").forEach((e) => e.classList.add("in"));
-      });
-      work.classList.toggle("is-filtered", f !== "all");
-      dispatchEvent(new Event("resize"));   // سلايدر الحملات يعيد قياسه
+      all.forEach((c) => { c.hidden = !(f === "all" || c.dataset.cat === f); });
+      track.scrollTo({ left: 0, behavior: "instant" in track ? "instant" : "auto" });
+      track.scrollLeft = 0; edges();
     }));
+    edges();
+    all.forEach((c) => c.classList.add("in"));
   }
 
   /* ---------- العملاء: سلايدر شعارات متحرك ---------- */
@@ -153,8 +178,7 @@
     const gal = grid.closest(".partner-gallery");
     const logos = [...grid.querySelectorAll(".partner-logo img")].map((i) => ({ src: i.getAttribute("src"), alt: i.getAttribute("alt") || "" }));
     if (logos.length) {
-      const half = Math.ceil(logos.length / 2);
-      const rows = [logos.slice(0, half), logos.slice(half)].filter((r) => r.length);
+      const rows = [logos];   // سلايدر واحد بكل الشعارات
       const item = (l, dup) => `<li class="cslider__item"${dup ? ' aria-hidden="true"' : ""}><img src="${l.src}" alt="${dup ? "" : l.alt}" loading="lazy" decoding="async" /></li>`;
       gal.innerHTML = rows.map((r, k) => {
         const once = r.map((l) => item(l, false)).join("");
